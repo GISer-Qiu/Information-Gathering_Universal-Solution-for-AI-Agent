@@ -45,7 +45,7 @@
 - 基础工具排列组合 → 形成不同领域的专用工具
 
 ### 三、如何部署到你的电脑上
-#### （一）环境依赖
+#### （一）环境依赖与扩展
 1. Python 3.10 及以上的稳定版环境
 > 到哔哩哔哩或YouTube搜索"Python安装教程", 挑选一个视频跟着操作即可, 遇到无法理解的地方让你的 Agent 为你解释. 此处不赘述
 
@@ -57,7 +57,7 @@ pip install "scrapling[all]"
 > 虽然全量安装了 scrapling, 但也只建议搭配 skill 使用, 而不刚需 MCP
 
 3. Kimi 浏览器扩展
-![官网主页](pictures/Kimi-WebBridge/home-page.png)
+<br>![官网主页](pictures/Kimi-WebBridge/home-page.png)
 （1）如上图所示, 在你的浏览器 (Edge / Google Chrome) 打开 [扩展官网](https://www.kimi.com/products/kimi-browser-extension), 点击"安装浏览器扩展" - "安装"
 <br>![指令](pictures/Kimi-WebBridge/website.png)
 （2）找到如上图所示的指令, 复制并发送给你的 Agent, 让它帮你部署
