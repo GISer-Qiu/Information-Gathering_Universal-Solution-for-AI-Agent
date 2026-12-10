@@ -5,7 +5,7 @@
 - **声明**：*本文档的**大部分内容都由作者亲自撰写**, 请放心阅读, 由 AI 生成的部分会特别标注*；引用的外部仓库由对应的开发者维护, 本人概不负责
 - **一句话概括仓库本质**：一个专为配置 子Agent 而设计, 由 Agents.md 文档组织和协调的 skill 和 MCP 工具合集
 - 由每个标题组成的大纲即为本markdown文档的行文思路
-- 不想理解原理, 希望直接部署的, 直接点击[[#如何部署到你的电脑上]]; 希望将本方案依据个人的需求, 选择性启用本方案的部分组件的, 阅读[[#设计理念及原因]]
+- 不想理解原理, 希望直接部署的, 直接点击[[#如何部署到你的电脑上]]; 希望将本方案依据个人的需求, 选择性启用本方案的部分组件的, 阅读[[#二、设计理念及原因]]
 - *本文档的部分组件只支持Windows系统, **尚未适配MacOS**(详见后文说明)*
 
 ### 二、设计理念及原因
@@ -20,7 +20,7 @@
 ##### 基础组件
 | 组件 | 用处 | 来源 | 备注 |
 |:---:|:---:|:---:|:---:|
-| [Agent.md]() | 锚定 `extension-for-ig-ia`skill 和各个组件在Agent搜集信息时的定位 | @GISer-Qiu | 可根据个人需求调整 markdown 内的搜索次数上限 |
+| [AGENTS.md](Agent/AGENTS.md) | 锚定 `extension-for-ig-ia`skill 和各个组件在Agent搜集信息时的定位 | @GISer-Qiu | 可根据个人需求调整 markdown 内的搜索次数上限 |
 | `extensions-for-ig-ia`skill | 作为 Agent.md 的扩展, 协调调度搜集工作的各个流程 | @GISer-Qiu | - |
 | Kimi 浏览器扩展 及 `kimi-webbridge`skill | 打开浏览器网页、点击按钮、填写表单和提取信息, 完成繁琐网页操作 | [Kimi 浏览器扩展 - 让 AI Agent 使用浏览器](https://www.kimi.com/products/kimi-browser-extension) | - |
 | Scrapling 依赖 及 [`scrapling-official`skill]() | 长期或大规模爬取结构相对固定的或有 Cloudflare 防护的网站 | [D4Vinci 的 GitHub项目](https://github.com/D4Vinci/Scrapling) | 不安装会影响其他组件的工作 |
