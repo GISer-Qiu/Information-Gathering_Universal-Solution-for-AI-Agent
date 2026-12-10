@@ -57,9 +57,9 @@ pip install "scrapling[all]"
 > 虽然全量安装了 scrapling, 但也只建议搭配 skill 使用, 而不刚需 MCP
 
 3. Kimi 浏览器扩展
-![官网主页](pictures\Kimi-WebBridge\home -page.png)
+![官网主页](pictures/Kimi-WebBridge/home-page.png)
 （1）如上图所示, 在你的浏览器 (Edge / Google Chrome) 打开 [扩展官网](https://www.kimi.com/products/kimi-browser-extension), 点击"安装浏览器扩展" - "安装"
-![指令](pictures\Kimi-WebBridge\website.png)
+<br>![指令](pictures/Kimi-WebBridge/website.png)
 （2）找到如上图所示的指令, 复制并发送给你的 Agent, 让它帮你部署
 
 #### （二）申请API Key (此部分由 AI 辅助编写)
