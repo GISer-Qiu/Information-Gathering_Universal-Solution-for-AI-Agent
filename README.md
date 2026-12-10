@@ -1,23 +1,23 @@
 「该仓库尚未完工」
 
-### 一、在正式开始之前
+## 一、在正式开始之前
 
-- **声明**：*本文档的**大部分内容都由作者亲自撰写**, 请放心阅读, 由 AI 生成的部分会特别标注*；引用的外部仓库由对应的开发者维护, 本人概不负责
-- **一句话概括仓库本质**：一个专为配置 子Agent 而设计, 由 AGENTS.md 文档组织和协调的 skill 和 MCP 工具合集
-- 由每个标题组成的大纲即为本markdown文档的行文思路
-- 不想理解原理, 希望直接部署的, 直接点击[[#如何部署到你的电脑上]]; 希望将本方案依据个人的需求, 选择性启用本方案的部分组件的, 阅读[[#二、设计理念及原因]]
+- **声明**: *本文档的**大部分内容都由作者亲自撰写**, 请放心阅读, 由 AI 生成的部分会特别标注*; 引用的外部仓库由对应的开发者维护, 本人概不负责
+- **一句话概括仓库本质**: 一个专为配置 子Agent 而设计, 由 AGENTS.md 文档组织和协调的 skill 和 MCP 工具合集
+- **行文思路**: 每个标题组成的大纲即为作者编写本文档的思路
+- **关于部署**: 不想理解原理, 希望直接部署的, 直接点击[[#如何部署到你的电脑上]]; 希望将本方案依据个人的需求, 选择性启用本方案的部分组件的, 阅读[[#二、设计理念及原因]]
 - *本文档的部分组件只支持Windows系统, **尚未适配MacOS**(详见后文说明)*
 
-### 二、设计理念及原因
+## 二、设计理念及原因
 
-#### （一）本方案的特点
+### （一）本方案的特点
 
 - 以<u>轻量级</u>和<u>渐进式加载</u>的思路来**平衡 token 消耗量 与 质量** (广度, 真实性)
 - 在此基础之上实现最大的**通用性**
 - 通过即插即用, 组件化(方案中的每个组件都可拆卸) 的手段保证方案的**灵活性**
 
-#### （二）关于本方案各组件的说明
-##### 基础组件
+### （二）关于本方案各组件的说明
+#### 基础组件
 | 组件 | 用处 | 来源 | 备注 |
 |:---:|:---:|:---:|:---:|
 | [AGENTS.md](Agent/AGENTS.md) | 锚定 `extension-for-ig-ia`skill 和各个组件在Agent搜集信息时的定位 | @GISer-Qiu | 可根据个人需求调整 markdown 内的搜索次数上限 |
@@ -26,7 +26,7 @@
 | Scrapling 依赖 及 [`scrapling-official`skill](Skills_IG/scrapling-official/SKILL.md) | 长期或大规模爬取结构相对固定的或有 Cloudflare 防护的网站 | [D4Vinci 的 GitHub项目](https://github.com/D4Vinci/Scrapling) | 不安装会影响其他组件的工作 |
 > 方案默认每个AI Agent都自带<u>作为保底工具</u>的 Computer Use, 若没有则需要自己另外加装
 
-##### 其余精选组件
+#### 其余精选组件
 | 组件 | 用处 | 来源 | 特别说明 |
 |:---:|:---:|:---:|:---:|
 | [`yuanbao-search`skill](Skills_IG\yuanbao-search\SKILL.md) | 由腾讯提供的搜索服务, 每个月2000次免费额度 | @GISer-Qiu, [腾讯云 元宝搜索 控制台](https://console.cloud.tencent.com/wsapi/index?tab=standard) | *Skill 只适用于Windows*, 但 Mac 仍然可以申请 API Key; 超过90天未使用的 Key 会被自动禁用 |
@@ -38,14 +38,14 @@
 | [`flyai`skill](Skills_IG\flyai\SKILL.md) | 基于飞猪 MCP 的旅行搜索与预订工具，用自然语言查酒店、机票、景点门票、演出赛事 | [@yealexchen](https://clawhub.ai/yealexchen/skills/flyai) | - |
 | Paddle MCP | 由百度提供的PDF和图片转markdown文档的服务, 免费用户每日解析页数上限20000页, 单次上限1000页 | [PaddleOCR 官网](https://aistudio.baidu.com/paddleocr), [令牌管理页](https://aistudio.baidu.com/account/accessToken), [PaddleOCR MCP 文档](https://ai.baidu.com/ai-doc/AISTUDIO/bmfl1tnm4) | 这是一个信息处理工具, 不是搜集工具 |
 
-#### （三）技术选型及原因
+### （三）技术选型及原因
 
-- 模型有视觉、能读文字 → 文字化 & 保留可读性与易管理性 → markdown 文档, 一种即适合人又适合大模型阅读的轻量标记语言
-- 创建 `搜集工作文件夹/` → 提高可溯源度
-- 基础工具排列组合 → 形成不同领域的专用工具
+- 剖析模型的能力: 因为模型有视觉、能读文字, 所有我们将搜集得到的信息文字化, 为了让人和 AI 都能阅读与管理信息, 我们选用 markdown 作为最主要的存储信息的格式, 一种即适合人又适合大模型阅读的轻量标记语言
+- 怎么知道模型找了什么信息: 在 AGENTS.md 中提醒模型, 交付产物前找到的信息数据都放在 `搜集工作文件夹/`, 有利于提高信息的可溯源性
+- 这不只是一个搜集方案: 方案内包含诸多工具, 其中基础工具的功能极其强大, 将它们的排列组合, 还能进一步造出服务于不同领域的工具, 更加个性化
 
-### 三、如何部署到你的电脑上
-#### （一）环境依赖与扩展
+## 三、如何部署到你的电脑上
+### （一）环境依赖与扩展
 1. Python 3.10 及以上的稳定版环境
 > 到哔哩哔哩或YouTube搜索"Python安装教程", 挑选一个视频跟着操作即可, 遇到无法理解的地方让你的 Agent 为你解释. 此处不赘述
 
@@ -56,22 +56,21 @@ pip install "scrapling[all]"
 ```
 > 虽然全量安装了 scrapling, 但也只建议搭配 skill 使用, 而不刚需 MCP
 
-3. Kimi 浏览器扩展
-<br>![官网主页](pictures/Kimi-WebBridge/home-page.png)
+3. Kimi 浏览器扩展![官网主页](pictures/Kimi-WebBridge/home-page.png)
 （1）如上图所示, 在你的浏览器 (Edge / Google Chrome) 打开 [扩展官网](https://www.kimi.com/products/kimi-browser-extension), 点击"安装浏览器扩展" - "安装"
 <br>![指令](pictures/Kimi-WebBridge/website.png)
 （2）找到如上图所示的指令, 复制并发送给你的 Agent, 让它帮你部署
 
-#### （二）申请API Key (此部分由 AI 辅助编写)
+### （二）申请API Key (此部分由 AI 辅助编写)
 ___
-#### 2. 申请API Key
+### 2. 申请API Key
 
 - 本节需要申请三个服务的密钥, 全部免费
 - 申请完成后自己保存好, 下文第（三）步部署时填入
 
 > ⚠️ 密钥属于敏感信息, 请勿上传到公开网络或分享给他人
 
-##### 元宝搜索
+#### 元宝搜索
 ![元宝搜索 API KEY 申请页](pictures/yuanbao/Key_yuanbao.jpg)
 
 1. 打开 [腾讯云 元宝搜索控制台](https://console.cloud.tencent.com/wsapi/index?tab=standard), 登录你的腾讯云账号
@@ -82,7 +81,7 @@ ___
    - **接入服务** → 无需自行操作, 交给第3步的部署流程
 4. 在下方 **API KEY列表** 中复制完整密钥并保存
 
-##### Tavily
+#### Tavily
 ![Tavily API Key 申请页](pictures/Tavily/Key_Tavily.jpg)
 1. 打开 [Tavily API Key 申请页](https://app.tavily.com/home), 注册并登录 (支持第三方账号直接登录)
 2. 在 **Overview** 页面找到 **API Keys** 区域, 点击右侧 **`+ Create API key`** 按钮
@@ -90,7 +89,7 @@ ___
 
 > 100 RPM 由所有 Key 共享, 表示每分钟最多100次请求
 
-##### PaddleOCR
+#### PaddleOCR
 ![PaddleOCR 首页, 点击 MCP 按钮](pictures/Paddle/1.Paddle首页.jpg)
 1. 打开 [PaddleOCR 官网](https://aistudio.baidu.com/paddleocr), 登录你的百度账号
 2. 首页点击 **`MCP`** 按钮, 弹出 **MCP调用** 窗口
@@ -101,25 +100,21 @@ ___
 ![AI Studio 访问令牌管理页](pictures/Paddle/4令牌管理页.png)
 5. 页面跳转到 [AI Studio 访问令牌管理页](https://aistudio.baidu.com/account/accessToken), 点击操作列的眼睛图标查看令牌, 自行保存
 
-#### （三）最后一步
+### （三）最后一步
 将以下提示词复制给你的AI Agent, 让它帮你完成配置:
 ```text
 地址：https://github.com/GISer-Qiu/Information-Gathering_Universal-Solution-for-AI-Agent
 请将此仓库克隆到本地，查看仓库下的 部署.md，按照文档内的要求帮我全量部署，你自己探测环境，只在需要填写密钥（yuanbao、Tavily、Paddle）的环节让我填入
 ```
 
-### 四、后续优化方向
-#### 持续优化
+## 四、后续优化方向
+### 持续优化
 token 消耗量 和 质量(广度, 真实性)
 
-#### 关于视频解析
+### 关于视频解析
 
 
-#### 关于音频搜集
+### 关于音频搜集
 
 
-#### 可规范化之处与确定性
-
-
-|  |  |  |  |
-[]()
+### 可规范化之处与确定性
