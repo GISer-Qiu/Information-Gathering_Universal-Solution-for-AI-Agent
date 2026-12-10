@@ -3,7 +3,7 @@
 ### 一、在正式开始之前
 
 - **声明**：*本文档的**大部分内容都由作者亲自撰写**, 请放心阅读, 由 AI 生成的部分会特别标注*；引用的外部仓库由对应的开发者维护, 本人概不负责
-- **一句话概括仓库本质**：一个专为配置 子Agent 而设计, 由 Agents.md 文档组织和协调的 skill 和 MCP 工具合集
+- **一句话概括仓库本质**：一个专为配置 子Agent 而设计, 由 AGENTS.md 文档组织和协调的 skill 和 MCP 工具合集
 - 由每个标题组成的大纲即为本markdown文档的行文思路
 - 不想理解原理, 希望直接部署的, 直接点击[[#如何部署到你的电脑上]]; 希望将本方案依据个人的需求, 选择性启用本方案的部分组件的, 阅读[[#二、设计理念及原因]]
 - *本文档的部分组件只支持Windows系统, **尚未适配MacOS**(详见后文说明)*
@@ -63,11 +63,44 @@ pip install "scrapling[all]"
 ![[pictures\Kimi-WebBridge\website.png]]
 （2）找到如上图所示的指令, 复制并发送给你的 Agent, 让它帮你部署
 
-#### （二）申请API Key
-本节需要申请三个服务的密钥, 全部免费; 申请完成后统一保存到一处, 供第3步部署时填入
-元宝搜索
-Tavily
-PaddleOCR
+#### （二）申请API Key (此部分由 AI 辅助编写)
+___
+#### 2. 申请API Key
+
+- 本节需要申请三个服务的密钥, 全部免费
+- 申请完成后自己保存好, 下文第（三）步部署时填入
+
+> ⚠️ 密钥属于敏感信息, 请勿上传到公开网络或分享给他人
+
+##### 元宝搜索
+![元宝搜索 API KEY 申请页](pictures/yuanbao/Key_yuanbao.jpg)
+
+1. 打开 [腾讯云 元宝搜索控制台](https://console.cloud.tencent.com/wsapi/index?tab=standard), 登录你的腾讯云账号
+2. 顶部切换到 **服务API KEY方式** 标签页
+3. 按页面提示依次完成三步:
+   - **付费和开通权限** → 选择付费模式并开通元宝搜索服务 (每月有2000次免费额度)
+   - **创建服务密钥 API KEY** → 点击 `创建 API KEY` 按钮, 生成以 `sk-` 开头的密钥
+   - **接入服务** → 无需自行操作, 交给第3步的部署流程
+4. 在下方 **API KEY列表** 中复制完整密钥并保存
+
+##### Tavily
+![Tavily API Key 申请页](pictures/Tavily/Key_Tavily.jpg)
+1. 打开 [Tavily API Key 申请页](https://app.tavily.com/home), 注册并登录 (支持第三方账号直接登录)
+2. 在 **Overview** 页面找到 **API Keys** 区域, 点击右侧 **`+ Create API key`** 按钮
+3. 生成并保存密钥 (默认密钥名为 `default`)
+
+> 100 RPM 由所有 Key 共享, 表示每分钟最多100次请求
+
+##### PaddleOCR
+![PaddleOCR 首页, 点击 MCP 按钮](pictures/Paddle/1.Paddle首页.jpg)
+1. 打开 [PaddleOCR 官网](https://aistudio.baidu.com/paddleocr), 登录你的百度账号
+2. 首页点击 **`MCP`** 按钮, 弹出 **MCP调用** 窗口
+![MCP调用窗口与获取令牌入口](pictures/Paddle/2.申请.jpg)
+3. 勾选 **`使用我的AI Studio 访问令牌`**, 点击提示文字中的 **`点击获取令牌`** 链接
+![首次使用需完善个人信息](pictures/Paddle/3.完善信息.png)
+4. 首次使用会弹出 **完善信息** 表单, 按实际情况填写 (姓名、昵称、手机号、身份等) 后提交
+![AI Studio 访问令牌管理页](pictures/Paddle/4令牌管理页.png)
+5. 页面跳转到 [AI Studio 访问令牌管理页](https://aistudio.baidu.com/account/accessToken), 点击操作列的眼睛图标查看令牌, 自行保存
 
 #### （三）最后一步
 将以下提示词复制给你的AI Agent, 让它帮你完成配置:
