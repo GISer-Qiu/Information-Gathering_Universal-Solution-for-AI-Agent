@@ -10,51 +10,66 @@
 
 ### 二、设计理念及原因
 
-#### 本方案的特点
+#### （一）本方案的特点
 
 - 以<u>轻量级</u>和<u>渐进式加载</u>的思路来**平衡 token 消耗量 与 质量** (广度, 真实性)
 - 在此基础之上实现最大的**通用性**
 - 通过即插即用, 组件化(方案中的每个组件都可拆卸) 的手段保证方案的**灵活性**
 
-#### 关于本方案各组件的说明
+#### （二）关于本方案各组件的说明
 ##### 基础组件
 | 组件 | 用处 | 来源 | 备注 |
 |:---:|:---:|:---:|:---:|
 | [AGENTS.md](Agent/AGENTS.md) | 锚定 `extension-for-ig-ia`skill 和各个组件在Agent搜集信息时的定位 | @GISer-Qiu | 可根据个人需求调整 markdown 内的搜索次数上限 |
-| `extensions-for-ig-ia`skill | 作为 Agent.md 的扩展, 协调调度搜集工作的各个流程 | @GISer-Qiu | - |
-| Kimi 浏览器扩展 及 `kimi-webbridge`skill | 打开浏览器网页、点击按钮、填写表单和提取信息, 完成繁琐网页操作 | [Kimi 浏览器扩展 - 让 AI Agent 使用浏览器](https://www.kimi.com/products/kimi-browser-extension) | - |
-| Scrapling 依赖 及 [`scrapling-official`skill]() | 长期或大规模爬取结构相对固定的或有 Cloudflare 防护的网站 | [D4Vinci 的 GitHub项目](https://github.com/D4Vinci/Scrapling) | 不安装会影响其他组件的工作 |
+| [`extensions-for-ig-ia`skill](Agent\extensions-for-ig-ia\SKILL.md) | 作为 Agent.md 的扩展, 协调调度搜集工作的各个流程 | @GISer-Qiu | - |
+| Kimi 浏览器扩展 及 `kimi-webbridge`skill | 打开浏览器网页、点击按钮、填写表单和提取信息, 完成繁琐网页操作 | [Kimi 浏览器扩展 - 让 AI Agent 使用浏览器](https://www.kimi.com/products/kimi-browser-extension) | **官方当前只支持 Edge / Google Chrome**, Firefox 有社区移植版, 但功能有损失 |
+| Scrapling 依赖 及 [`scrapling-official`skill](Skills_IG/scrapling-official/SKILL.md) | 长期或大规模爬取结构相对固定的或有 Cloudflare 防护的网站 | [D4Vinci 的 GitHub项目](https://github.com/D4Vinci/Scrapling) | 不安装会影响其他组件的工作 |
 > 方案默认每个AI Agent都自带<u>作为保底工具</u>的 Computer Use, 若没有则需要自己另外加装
 
 ##### 其余精选组件
 | 组件 | 用处 | 来源 | 特别说明 |
 |:---:|:---:|:---:|:---:|
-| [`yuanbao-search`skill]() | 由腾讯提供的搜索服务, 每个月2000次免费额度 | @GISer-Qiu, [腾讯云 元宝搜索 控制台](https://console.cloud.tencent.com/wsapi/index?tab=standard) | *Skill 只适用于Windows*, 但 Mac 仍然可以申请 API Key; 超过90天未使用的 Key 会被自动禁用 |
-| Tavily MCP | [API_Key 申请页](https://app.tavily.com/home), [Tavily MCP 文档](https://docs.tavily.com/documentation/mcp) |  | - |
-| [`github-deep-research`skill]() | 对任意 GitHub 仓库做多轮深度调研 | [GitHub - deer-flow](https://github.com/bytedance/deer-flow/tree/1c3b816bbb79b18e32a6262dedc662066e947d46/skills/public/github-deep-research) |  |
-| [`technology-search`skill]() | 多源新闻聚合器，按热度分(重合度、时效、关键词相关度)排序 | *缺失* | - |
+| [`yuanbao-search`skill](Skills_IG\yuanbao-search\SKILL.md) | 由腾讯提供的搜索服务, 每个月2000次免费额度 | @GISer-Qiu, [腾讯云 元宝搜索 控制台](https://console.cloud.tencent.com/wsapi/index?tab=standard) | *Skill 只适用于Windows*, 但 Mac 仍然可以申请 API Key; 超过90天未使用的 Key 会被自动禁用 |
+| Tavily MCP | 提供信息搜索服务 (偏向国外的信息) | [API_Key 申请页](https://app.tavily.com/home), [Tavily MCP 文档](https://docs.tavily.com/documentation/mcp) | - |
+| [`github-deep-research`skill](Skills_IG\github-deep-research\SKILL.md) | 对任意 GitHub 仓库做多轮深度调研 | [GitHub - deer-flow](https://github.com/bytedance/deer-flow/tree/1c3b816bbb79b18e32a6262dedc662066e947d46/skills/public/github-deep-research) |  |
+| [`technology-search`skill](Skills_IG\technology-search\SKILL.md) | 多源新闻聚合器，按热度分(重合度、时效、关键词相关度)排序 | *缺失* | - |
 | 股票系列 skill（[`stock-analyzer`skill](Skills_IG\stock-analyzer), [`stock-announcements`skill](Skills_IG\stock-announcements), [`stock-explorer`skill](Skills_IG\stock-explorer)） | 搜集股票的行情、财务估值、公司公告，并给出一份带风险提示的研判结论 | [analyzer](https://github.com/netease-youdao/LobsterAI/tree/19f6204566da7ea11f3688d2dea0a6839f2bbbf3/SKILLs/stock-analyzer), [announcements](https://github.com/netease-youdao/LobsterAI/tree/19f6204566da7ea11f3688d2dea0a6839f2bbbf3/SKILLs/stock-announcements), [explorer](https://github.com/netease-youdao/LobsterAI/tree/19f6204566da7ea11f3688d2dea0a6839f2bbbf3/SKILLs/stock-explorer) | - |
-| `12306`skill | 查询出发地至目的地的车次表，可按日期、车型、时段、行程时长、余票等条件筛选 | [@kirorab](https://clawhub.ai/kirorab/skills/12306) | **不能查票价** |
-| `flyai`skill | 基于飞猪 MCP 的旅行搜索与预订工具，用自然语言查酒店、机票、景点门票、演出赛事 | [@yealexchen](https://clawhub.ai/yealexchen/skills/flyai) | - |
+| [`12306`skill](Skills_IG\12306\SKILL.md) | 查询出发地至目的地的车次表，可按日期、车型、时段、行程时长、余票等条件筛选 | [@kirorab](https://clawhub.ai/kirorab/skills/12306) | **不能查票价** |
+| [`flyai`skill](Skills_IG\flyai\SKILL.md) | 基于飞猪 MCP 的旅行搜索与预订工具，用自然语言查酒店、机票、景点门票、演出赛事 | [@yealexchen](https://clawhub.ai/yealexchen/skills/flyai) | - |
 | Paddle MCP | 由百度提供的PDF和图片转markdown文档的服务, 免费用户每日解析页数上限20000页, 单次上限1000页 | [PaddleOCR 官网](https://aistudio.baidu.com/paddleocr), [令牌管理页](https://aistudio.baidu.com/account/accessToken), [PaddleOCR MCP 文档](https://ai.baidu.com/ai-doc/AISTUDIO/bmfl1tnm4) | 这是一个信息处理工具, 不是搜集工具 |
 
-#### 技术选型及原因
+#### （三）技术选型及原因
 
 - 模型有视觉、能读文字 → 文字化 & 保留可读性与易管理性 → markdown 文档, 一种即适合人又适合大模型阅读的轻量标记语言
 - 创建 `搜集工作文件夹/` → 提高可溯源度
 - 基础工具排列组合 → 形成不同领域的专用工具
 
 ### 三、如何部署到你的电脑上
-#### 1. 环境依赖
-- Python 3.10 及以上的稳定版环境
-- Scrapling 依赖
-- 浏览器扩展
-#### 2. 申请API Key
+#### （一）环境依赖
+1. Python 3.10 及以上的稳定版环境
+> 到哔哩哔哩或YouTube搜索"Python安装教程", 挑选一个视频跟着操作即可, 遇到无法理解的地方让你的 Agent 为你解释. 此处不赘述
+
+2. Scrapling 依赖
+参考[项目的安装说明](https://github.com/D4Vinci/Scrapling#installation), 在终端运行这个命令
+```
+pip install "scrapling[all]"
+```
+> 虽然全量安装了 scrapling, 但也只建议搭配 skill 使用, 而不刚需 MCP
+
+3. Kimi 浏览器扩展
+![[pictures\Kimi-WebBridge\website.png]]
+![[pictures\Kimi-WebBridge\extension.png]]
+（1）如上图所示, 在你的浏览器 (Edge / Google Chrome) 打开 [扩展官网](https://www.kimi.com/products/kimi-browser-extension), 点击"安装浏览器扩展" - "安装"
+![[pictures\Kimi-WebBridge\website.png]]
+（2）找到如上图所示的指令, 复制并发送给你的 Agent, 让它帮你部署
+
+#### （二）申请API Key
+本节需要申请三个服务的密钥, 全部免费; 申请完成后统一保存到一处, 供第3步部署时填入
 元宝搜索
 Tavily
 PaddleOCR
 
-#### 3. 最后一步
+#### （三）最后一步
 将以下提示词复制给你的AI Agent, 让它帮你完成配置:
 ```text
 地址：https://github.com/GISer-Qiu/Information-Gathering_Universal-Solution-for-AI-Agent
@@ -63,7 +78,7 @@ PaddleOCR
 
 ### 四、后续优化方向
 #### 持续优化
-token 消耗量 和 质量 (广度, 真实性)
+token 消耗量 和 质量(广度, 真实性)
 
 #### 关于视频解析
 
