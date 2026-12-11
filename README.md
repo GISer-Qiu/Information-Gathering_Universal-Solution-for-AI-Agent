@@ -54,9 +54,10 @@ pip install "scrapling[all]"
 ```
 > 虽然全量安装了 scrapling, 但也只建议搭配 skill 使用, 而不刚需 MCP
 
-3. Kimi 浏览器扩展![官网主页](pictures/Kimi-WebBridge/home-page.png)
+3. Kimi 浏览器扩展
+![官网主页](pictures/Kimi-WebBridge/home-page.png)
 （1）如上图所示, 在你的浏览器 (Edge / Google Chrome) 打开 [扩展官网](https://www.kimi.com/products/kimi-browser-extension), 点击"安装浏览器扩展" - "安装"
-<br>![指令](pictures/Kimi-WebBridge/website.png)
+![指令](pictures/Kimi-WebBridge/website.png)
 （2）找到如上图所示的指令, 复制并发送给你的 Agent, 让它帮你部署
 
 ### （二）申请API Key (此部分由 AI 辅助编写)
@@ -108,7 +109,10 @@ pip install "scrapling[all]"
 当前, token 的消耗量和质量仍有提升空间. 如何在降低 token 消耗量的同时保障质量, 是本方案重点持续思考的方向
 
 ### （二）关于视频解析
-当前流行的做法是"视频抽帧 + 模型解析音频". 前者可以配合视频下载器 (目前已有成熟解法), 在切分音频和视频后, 通过特定的 skill 实现; 后者, 我们可以本地部署语音模型 (同样是为了降低 token 消耗量), 为 AI Agent 提供可调用的接口. 这并不需要多么高的算力, 甚至可以直接跑在CPU上
+1. 当前流行的做法是"视频抽帧 + 模型解析音频"
+- 前者可以配合视频下载器 (目前已有成熟解法), 在切割音频和视频后, 通过特定的 skill 实现. 难点在于如何识别同一个音频中不同人的发言
+- 后者, 我们可以本地部署语音模型 (同样是为了降低 token 消耗量), 为 AI Agent 提供可调用的接口. 这并不需要多么高的算力, 甚至可以直接跑在CPU上
+2. 最根本的解决办法是研发可同时识别文本, 图像, 音频, 视频的全模态模型
 
 ### （三）关于音频搜集 (本节由 AI 辅助生成)
 音频内容的难点与视频相同: 声音无法被搜索引擎索引, 搜集后仍需转录成文字才能被 Agent 使用, 所以转录方案仍可与上一节共用, 本节只需要解决如何拿到音频文件本身这一个问题
