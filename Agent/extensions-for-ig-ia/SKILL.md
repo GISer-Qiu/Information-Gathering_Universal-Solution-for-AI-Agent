@@ -4,6 +4,7 @@ description: 信息搜集与分析的流程与知识库，提供搜集、处理�
 metadata:
   author: 欧阳玄枵
   version: "2.5.0"
+  source: https://github.com/GISer-Qiu/Information-Gathering_Universal-Solution-for-AI-Agent/tree/main/Agent/extensions-for-ig-ia
 ---
 # IG & IA 信息搜集工作流
 
