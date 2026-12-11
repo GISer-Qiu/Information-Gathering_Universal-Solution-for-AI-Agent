@@ -2,7 +2,7 @@
 name: "yuanbao-search"
 description: "腾讯元宝搜索（Tencent Yuanbao Search，WSA）中文互联网实时搜索。用于中文网页、新闻、政策、财经、学术、微信公众号、知乎、公司或人物最新动态、舆情、事实核查；需要实时行情、天气、权威垂直信源，或内置 web_search 不可用、结果不足时，优先使用。调用官方 SearchPro，返回标题、URL、发布时间、站点、摘要和相关性得分。"
 version: '1.0'
-skill_source: 
+source: https://github.com/GISer-Qiu/Information-Gathering_Universal-Solution-for-AI-Agent/tree/9b5668b91e269154e684b674a74fb0a9ae540cba/Skills_IG/yuanbao-search
 ---
 
 # 元宝搜索（Yuanbao Search）
